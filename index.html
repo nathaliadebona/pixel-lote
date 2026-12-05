@@ -14,7 +14,35 @@
 <body>
     <header>
         <h1>Pixel Lote</h1>
+
+        <span id="contador">0 imagens</span>
     </header>
+
+    <main>
+        <section class="painel-imagens">
+            <h2>Imagens</h2>
+
+            <input type="file" id="arquivo" multiple accept="image/*">
+            <label for="arquivo" class="zona-soltar">Arraste suas imagens ou clique para escolher</label>
+        
+            <div id="miniaturas" class="miniaturas"></div>
+        </section>
+
+        <aside class="painel-ajustes">
+            <h2>Ajustes</h2>
+
+            <label for="largura">Largura em pixels</label>
+            <input type="number" name="largura" id="largura" value="1080">
+            
+            <label for="qualidade">Qualidade: <span id="porcentagem">80</span>%</label>
+            <input type="range" name="qualidade" id="qualidade" min="10" max="100" value="80">
+
+            <label for="marca">Marca-d'água</label>
+            <input type="text" name="marca" id="marca" placeholder="@seunome">
+
+            <button type="button" id="processar-btn">Processar todas</button>
+        </aside>
+    </main>
 
     <script src="script.js" defer></script>
 </body>
