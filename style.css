@@ -41,3 +41,24 @@ h1 {
     color: var(--cor-texto-secundario);
 }
 
+main {
+    display: flex;
+    min-height: 80vh;
+}
+
+.painel-imagens,
+.painel-ajustes {
+    padding: 1.5rem;
+}
+
+.painel-imagens {
+    flex: 1;
+}
+
+.painel-ajustes {
+    flex-shrink: 0;
+    width: 18rem;
+    border-left: 0.0625rem solid var(--cor-bordas);
+    background-color: var(--cor-painel);
+}
+
