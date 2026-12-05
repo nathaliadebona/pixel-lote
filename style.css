@@ -55,10 +55,35 @@ main {
     flex: 1;
 }
 
+.painel-imagens input {
+    position: absolute;
+    opacity: 0;
+}
+
+.painel-imagens label {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 2.5rem 1.5rem;
+    border: 0.125rem dashed var(--cor-bordas);
+    border-radius: 0.5rem;
+    text-align: center;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.painel-imagens label:hover {
+    border-color: var(--cor-destaque);
+}
+
+.painel-imagens input:focus-visible + label {
+    border-color: var(--cor-destaque);
+}
+
 .painel-ajustes {
     flex-shrink: 0;
     width: 18rem;
     border-left: 0.0625rem solid var(--cor-bordas);
     background-color: var(--cor-painel);
 }
-
