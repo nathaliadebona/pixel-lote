@@ -128,3 +128,15 @@ input[type="range"] {
 #processar-btn:hover {
     filter: brightness(0.9);
 }
+
+@media (max-width: 48rem) {
+    main {
+        flex-direction: column;
+    }
+
+    .painel-ajustes {
+        width: 100%;
+        border-left: none;
+        border-top: 0.0625rem solid var(--cor-bordas);
+    }
+}
