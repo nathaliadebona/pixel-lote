@@ -1,0 +1,12 @@
+:root {
+    --cor-fundo: #121316;
+    --cor-painel: #1B1D22;
+    --cor-bordas: #32353D;
+    --cor-texto: #EDEEF0;
+    --cor-texto-secundario: #9A9EA8;
+    --cor-destaque: #C6F25A;
+}
+
+body {
+    background-color: var(--cor-fundo);
+}
