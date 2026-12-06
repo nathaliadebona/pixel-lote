@@ -93,7 +93,7 @@ processarBtn.addEventListener('click', () => {
 
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);
-    };
+    }
 });
 
 const tela = document.createElement('canvas');
