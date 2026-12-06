@@ -86,6 +86,11 @@ zonaSoltar.addEventListener('drop', (evento) => {
 });
 
 processarBtn.addEventListener('click', () => {
+    if (arquivosEscolhidos.length === 0) {
+        alert('Selecione ao menos uma imagem');
+        return;
+    }
+
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);
     };
