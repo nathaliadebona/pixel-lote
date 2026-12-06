@@ -10,8 +10,6 @@ const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
 
-let arquivoAtual;
-
 function mostrarImagens(arquivos) {
     const galeria = document.getElementById('miniaturas');
 
@@ -58,9 +56,12 @@ function processarFoto(arquivo) {
 
         const resultado = tela.toDataURL('image/jpeg', qualidade);
 
+        const posicaoPonto = arquivo.name.lastIndexOf('.');
+        const nomeSemExtensao = arquivo.name.slice(0, posicaoPonto);
+
         const downloadLink = document.createElement('a');
         downloadLink.href = resultado;
-        downloadLink.download = 'pixel-lote.jpg';
+        downloadLink.download = `${nomeSemExtensao}-pixel-lote.jpg`;
         downloadLink.click();
     };
 
@@ -73,8 +74,6 @@ deslizante.addEventListener('input', () => {
 
 campoArquivo.addEventListener('change', () => {
     mostrarImagens(campoArquivo.files);
-
-    arquivoAtual = campoArquivo.files[0];
 });
 
 zonaSoltar.addEventListener('dragover', (evento) => {
