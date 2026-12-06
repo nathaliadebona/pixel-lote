@@ -1,6 +1,7 @@
 const deslizante = document.getElementById('qualidade');
 const porcentagem = document.getElementById('porcentagem');
 const campoArquivo = document.getElementById('arquivo');
+const contador = document.getElementById('contador');
 
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
@@ -16,4 +17,8 @@ campoArquivo.addEventListener('change', () => {
 
         galeria.appendChild(imagem);
     }
+
+    const quantidade = galeria.children.length;
+    const palavra = quantidade === 1 ? 'imagem' : 'imagens';
+    contador.textContent = `${quantidade} ${palavra}`;
 });
