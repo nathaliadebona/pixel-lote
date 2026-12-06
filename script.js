@@ -9,6 +9,7 @@ const marcaDagua = document.getElementById('marca');
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
+let concluidas = 0;
 
 function mostrarImagens(arquivos) {
     const galeria = document.getElementById('miniaturas');
@@ -65,6 +66,12 @@ function processarFoto(arquivo) {
         downloadLink.href = resultado;
         downloadLink.download = `${nomeSemExtensao}-pixel-lote.jpg`;
         downloadLink.click();
+
+        concluidas++;
+
+        if (concluidas === arquivosEscolhidos.length) {
+            processarBtn.textContent = 'Processar todas';
+        }
     };
 
     foto.src = URL.createObjectURL(arquivo);
@@ -92,6 +99,10 @@ processarBtn.addEventListener('click', () => {
         alert('Selecione ao menos uma imagem');
         return;
     }
+
+    processarBtn.textContent = 'Processando...';
+
+    concluidas = 0;
 
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);
