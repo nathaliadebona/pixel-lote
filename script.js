@@ -48,6 +48,25 @@ function desenharFoto(foto) {
     pincel.fillText(marcaDagua.value, 20, novaAltura - 20);
 }
 
+function processarFoto(arquivo) {
+    const foto = new Image();
+
+    foto.onload = () => {
+        desenharFoto(foto);
+
+        const qualidade = Number(deslizante.value) / 100;
+
+        const resultado = tela.toDataURL('image/jpeg', qualidade);
+
+        const downloadLink = document.createElement('a');
+        downloadLink.href = resultado;
+        downloadLink.download = 'pixel-lote.jpg';
+        downloadLink.click();
+    };
+
+    foto.src = URL.createObjectURL(arquivo);
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -68,24 +87,7 @@ zonaSoltar.addEventListener('drop', (evento) => {
 });
 
 processarBtn.addEventListener('click', () => {
-    console.log(arquivosEscolhidos);
-
-    const foto = new Image();
-
-    foto.onload = () => {
-        desenharFoto(foto);
-
-        const qualidade = Number(deslizante.value) / 100;
-
-        const resultado = tela.toDataURL('image/jpeg', qualidade);
-
-        const downloadLink = document.createElement('a');
-        downloadLink.href = resultado;
-        downloadLink.download = 'pixel-lote.jpg';
-        downloadLink.click();
-    };
-
-    foto.src = URL.createObjectURL(arquivoAtual);   
+    processarFoto(arquivoAtual);
 });
 
 const tela = document.createElement('canvas');
