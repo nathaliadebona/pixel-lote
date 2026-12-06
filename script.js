@@ -30,6 +30,12 @@ deslizante.addEventListener('input', () => {
 
 campoArquivo.addEventListener('change', () => {
     mostrarImagens(campoArquivo.files);
+
+    const fotoTeste = new Image();
+    fotoTeste.onload = () => {
+        pincel.drawImage(fotoTeste, 0, 0);
+    };
+    fotoTeste.src = URL.createObjectURL(campoArquivo.files[0]);
 });
 
 zonaSoltar.addEventListener('dragover', (evento) => {
@@ -40,3 +46,12 @@ zonaSoltar.addEventListener('drop', (evento) => {
     evento.preventDefault();
     mostrarImagens(evento.dataTransfer.files);
 });
+
+const tela = document.createElement('canvas');
+const pincel = tela.getContext('2d');
+tela.width = 300;
+tela.height = 150;
+pincel.fillStyle = '#C6F25A';
+pincel.fillRect(20, 20, 100, 60);
+tela.style.border = '2px solid white';
+document.body.appendChild(tela);
