@@ -61,7 +61,10 @@ processarBtn.addEventListener('click', () => {
 
     foto.onload = () => {
         desenharFoto(foto);
-        const resultado = tela.toDataURL('image/jpeg', 0.8);
+
+        const qualidade = Number(deslizante.value) / 100;
+
+        const resultado = tela.toDataURL('image/jpeg', qualidade);
 
         const downloadLink = document.createElement('a');
         downloadLink.href = resultado;
