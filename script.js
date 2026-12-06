@@ -8,6 +8,8 @@ const marcaDagua = document.getElementById('marca');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
+const arquivosEscolhidos = [];
+
 let arquivoAtual;
 
 function mostrarImagens(arquivos) {
@@ -17,6 +19,8 @@ function mostrarImagens(arquivos) {
         if (!arquivo.type.startsWith('image')) {
             continue;
         }
+
+        arquivosEscolhidos.push(arquivo);
 
         const imagem = document.createElement('img');
         imagem.src = URL.createObjectURL(arquivo);
@@ -64,6 +68,8 @@ zonaSoltar.addEventListener('drop', (evento) => {
 });
 
 processarBtn.addEventListener('click', () => {
+    console.log(arquivosEscolhidos);
+
     const foto = new Image();
 
     foto.onload = () => {
