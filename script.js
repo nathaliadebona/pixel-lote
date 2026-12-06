@@ -4,6 +4,7 @@ const campoArquivo = document.getElementById('arquivo');
 const contador = document.getElementById('contador');
 const campoLargura = document.getElementById('largura');
 const processarBtn = document.getElementById('processar-btn');
+const marcaDagua = document.getElementById('marca');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -32,9 +33,15 @@ function mostrarImagens(arquivos) {
 function desenharFoto(foto) {
     const novaLargura = Number(campoLargura.value);
     const novaAltura = foto.height * novaLargura / foto.width;
+    
     tela.width = novaLargura;
     tela.height = novaAltura;
+
     pincel.drawImage(foto, 0, 0, novaLargura, novaAltura);
+
+    pincel.font = '24px sans-serif';
+    pincel.fillStyle = 'white';
+    pincel.fillText(marcaDagua.value, 20, novaAltura - 20);
 }
 
 deslizante.addEventListener('input', () => {
