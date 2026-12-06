@@ -3,6 +3,7 @@ const porcentagem = document.getElementById('porcentagem');
 const campoArquivo = document.getElementById('arquivo');
 const contador = document.getElementById('contador');
 const campoLargura = document.getElementById('largura');
+const processarBtn = document.getElementById('processar-btn');
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 function mostrarImagens(arquivos) {
@@ -50,6 +51,15 @@ zonaSoltar.addEventListener('dragover', (evento) => {
 zonaSoltar.addEventListener('drop', (evento) => {
     evento.preventDefault();
     mostrarImagens(evento.dataTransfer.files);
+});
+
+processarBtn.addEventListener('click', () => {
+    const resultado = tela.toDataURL('image/jpeg', 0.8);
+    
+    const downloadLink = document.createElement('a');
+    downloadLink.href = resultado;
+    downloadLink.download = 'pixel-lote.jpg';
+    downloadLink.click();
 });
 
 const tela = document.createElement('canvas');
