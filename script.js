@@ -2,15 +2,12 @@ const deslizante = document.getElementById('qualidade');
 const porcentagem = document.getElementById('porcentagem');
 const campoArquivo = document.getElementById('arquivo');
 const contador = document.getElementById('contador');
+const zonaSoltar = document.querySelector('.zona-soltar');
 
-deslizante.addEventListener('input', () => {
-    porcentagem.textContent = deslizante.value;
-});
-
-campoArquivo.addEventListener('change', () => {
+function mostrarImagens(arquivos) {
     const galeria = document.getElementById('miniaturas');
 
-    for (const arquivo of campoArquivo.files) {
+    for (const arquivo of arquivos) {
         const imagem = document.createElement('img');
         imagem.src = URL.createObjectURL(arquivo);
         imagem.alt = arquivo.name;
@@ -21,4 +18,21 @@ campoArquivo.addEventListener('change', () => {
     const quantidade = galeria.children.length;
     const palavra = quantidade === 1 ? 'imagem' : 'imagens';
     contador.textContent = `${quantidade} ${palavra}`;
+}
+
+deslizante.addEventListener('input', () => {
+    porcentagem.textContent = deslizante.value;
+});
+
+campoArquivo.addEventListener('change', () => {
+    mostrarImagens(campoArquivo.files);
+});
+
+zonaSoltar.addEventListener('dragover', (evento) => {
+    evento.preventDefault();
+});
+
+zonaSoltar.addEventListener('drop', (evento) => {
+    evento.preventDefault();
+    mostrarImagens(evento.dataTransfer.files);
 });
