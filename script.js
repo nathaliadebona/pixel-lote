@@ -4,7 +4,10 @@ const campoArquivo = document.getElementById('arquivo');
 const contador = document.getElementById('contador');
 const campoLargura = document.getElementById('largura');
 const processarBtn = document.getElementById('processar-btn');
+
 const zonaSoltar = document.querySelector('.zona-soltar');
+
+let arquivoAtual;
 
 function mostrarImagens(arquivos) {
     const galeria = document.getElementById('miniaturas');
@@ -41,11 +44,7 @@ deslizante.addEventListener('input', () => {
 campoArquivo.addEventListener('change', () => {
     mostrarImagens(campoArquivo.files);
 
-    const fotoTeste = new Image();
-    fotoTeste.onload = () => {
-        desenharFoto(fotoTeste);
-    };
-    fotoTeste.src = URL.createObjectURL(campoArquivo.files[0]);
+    arquivoAtual = campoArquivo.files[0];
 });
 
 zonaSoltar.addEventListener('dragover', (evento) => {
@@ -58,12 +57,19 @@ zonaSoltar.addEventListener('drop', (evento) => {
 });
 
 processarBtn.addEventListener('click', () => {
-    const resultado = tela.toDataURL('image/jpeg', 0.8);
-    
-    const downloadLink = document.createElement('a');
-    downloadLink.href = resultado;
-    downloadLink.download = 'pixel-lote.jpg';
-    downloadLink.click();
+    const foto = new Image();
+
+    foto.onload = () => {
+        desenharFoto(foto);
+        const resultado = tela.toDataURL('image/jpeg', 0.8);
+
+        const downloadLink = document.createElement('a');
+        downloadLink.href = resultado;
+        downloadLink.download = 'pixel-lote.jpg';
+        downloadLink.click();
+    };
+
+    foto.src = URL.createObjectURL(arquivoAtual);   
 });
 
 const tela = document.createElement('canvas');
