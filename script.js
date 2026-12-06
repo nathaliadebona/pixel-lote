@@ -87,7 +87,9 @@ zonaSoltar.addEventListener('drop', (evento) => {
 });
 
 processarBtn.addEventListener('click', () => {
-    processarFoto(arquivoAtual);
+    for (const arquivo of arquivosEscolhidos) {
+        processarFoto(arquivo);
+    };
 });
 
 const tela = document.createElement('canvas');
