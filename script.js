@@ -98,7 +98,3 @@ processarBtn.addEventListener('click', () => {
 
 const tela = document.createElement('canvas');
 const pincel = tela.getContext('2d');
-pincel.fillStyle = '#C6F25A';
-pincel.fillRect(20, 20, 100, 60);
-tela.style.border = '2px solid white';
-document.body.appendChild(tela);
