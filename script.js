@@ -41,9 +41,11 @@ function desenharFoto(foto) {
 
     pincel.drawImage(foto, 0, 0, novaLargura, novaAltura);
 
-    pincel.font = '24px sans-serif';
-    pincel.fillStyle = 'white';
-    pincel.fillText(marcaDagua.value, 20, novaAltura - 20);
+    if (marcaDagua.value.trim()) {
+        pincel.font = '24px sans-serif';
+        pincel.fillStyle = 'white';
+        pincel.fillText(marcaDagua.value, 20, novaAltura - 20);
+    }
 }
 
 function processarFoto(arquivo) {
