@@ -77,7 +77,25 @@ Ideias, ainda não implementadas:
 
 ## Prints
 
-Em breve.
+### Desktop
+Zona de soltar e miniaturas à esquerda, painel de ajustes à direita.
+
+![Pixel Lote no computador: topo com o contador de imagens, zona de soltar, duas miniaturas e o painel de ajustes com largura, qualidade, marca-d'água e o botão Processar todas](screenshots/desktop.png)
+
+### Zona de soltar
+A borda fica verde ao passar o mouse, ao arrastar ou ao focar pelo teclado.
+
+![Zona de soltar com a borda tracejada em verde-limão, destacada](screenshots/zona.png)
+
+### Mobile
+No celular, o painel de ajustes desce para baixo das imagens.
+
+<img src="screenshots/mobile.png" width="320" alt="Pixel Lote no celular: zona de soltar, miniaturas e painel de ajustes empilhados em uma coluna">
+
+### Resultado
+Uma imagem processada, com o texto da marca-d'água no canto inferior esquerdo.
+
+![Imagem baixada depois de processada, com a marca-d'água @nathaliadebona no canto inferior esquerdo](screenshots/resultado.jpg)
 
 ## Licença
 
