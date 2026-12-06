@@ -2,6 +2,7 @@ const deslizante = document.getElementById('qualidade');
 const porcentagem = document.getElementById('porcentagem');
 const campoArquivo = document.getElementById('arquivo');
 const contador = document.getElementById('contador');
+const campoLargura = document.getElementById('largura');
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 function mostrarImagens(arquivos) {
@@ -33,7 +34,11 @@ campoArquivo.addEventListener('change', () => {
 
     const fotoTeste = new Image();
     fotoTeste.onload = () => {
-        pincel.drawImage(fotoTeste, 0, 0);
+        const novaLargura = Number(campoLargura.value);
+        const novaAltura = fotoTeste.height * novaLargura / fotoTeste.width;
+        tela.width = novaLargura;
+        tela.height = novaAltura;
+        pincel.drawImage(fotoTeste, 0, 0, novaLargura, novaAltura);
     };
     fotoTeste.src = URL.createObjectURL(campoArquivo.files[0]);
 });
@@ -49,8 +54,6 @@ zonaSoltar.addEventListener('drop', (evento) => {
 
 const tela = document.createElement('canvas');
 const pincel = tela.getContext('2d');
-tela.width = 300;
-tela.height = 150;
 pincel.fillStyle = '#C6F25A';
 pincel.fillRect(20, 20, 100, 60);
 tela.style.border = '2px solid white';
