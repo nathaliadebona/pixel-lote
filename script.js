@@ -26,6 +26,14 @@ function mostrarImagens(arquivos) {
     contador.textContent = `${quantidade} ${palavra}`;
 }
 
+function desenharFoto(foto) {
+    const novaLargura = Number(campoLargura.value);
+    const novaAltura = foto.height * novaLargura / foto.width;
+    tela.width = novaLargura;
+    tela.height = novaAltura;
+    pincel.drawImage(foto, 0, 0, novaLargura, novaAltura);
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -35,11 +43,7 @@ campoArquivo.addEventListener('change', () => {
 
     const fotoTeste = new Image();
     fotoTeste.onload = () => {
-        const novaLargura = Number(campoLargura.value);
-        const novaAltura = fotoTeste.height * novaLargura / fotoTeste.width;
-        tela.width = novaLargura;
-        tela.height = novaAltura;
-        pincel.drawImage(fotoTeste, 0, 0, novaLargura, novaAltura);
+        desenharFoto(fotoTeste);
     };
     fotoTeste.src = URL.createObjectURL(campoArquivo.files[0]);
 });
