@@ -8,6 +8,10 @@ function mostrarImagens(arquivos) {
     const galeria = document.getElementById('miniaturas');
 
     for (const arquivo of arquivos) {
+        if (!arquivo.type.startsWith('image')) {
+            continue;
+        }
+
         const imagem = document.createElement('img');
         imagem.src = URL.createObjectURL(arquivo);
         imagem.alt = arquivo.name;
