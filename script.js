@@ -50,7 +50,7 @@ function mostrarImagens(arquivos) {
 }
 
 function desenharFoto(foto) {
-    const novaLargura = Number(campoLargura.value);
+    const novaLargura = Math.min(Number(campoLargura.value), foto.width);
     const novaAltura = Math.round(foto.height * novaLargura / foto.width);
     
     tela.width = novaLargura;
