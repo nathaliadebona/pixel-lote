@@ -71,7 +71,10 @@ function processarFoto(arquivo) {
 
         if (concluidas === arquivosEscolhidos.length) {
             processarBtn.textContent = 'Processar todas';
+        
+            processarBtn.disabled = false;
         }
+
     };
 
     foto.src = URL.createObjectURL(arquivo);
@@ -103,6 +106,8 @@ processarBtn.addEventListener('click', () => {
     processarBtn.textContent = 'Processando...';
 
     concluidas = 0;
+
+    processarBtn.disabled = true;
 
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);

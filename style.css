@@ -146,6 +146,11 @@ input[type="range"] {
     filter: brightness(0.9);
 }
 
+#processar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 
 @media (max-width: 48rem) {
     main {
