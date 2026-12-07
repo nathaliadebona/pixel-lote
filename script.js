@@ -6,6 +6,7 @@ const campoLargura = document.getElementById('largura');
 const processarBtn = document.getElementById('processar-btn');
 const marcaDagua = document.getElementById('marca');
 const galeria = document.getElementById('miniaturas');
+const limparBtn = document.getElementById('limpar-btn');
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
@@ -44,7 +45,7 @@ function mostrarImagens(arquivos) {
             atualizarContador();
         });
     }
-    
+
     atualizarContador();
 }
 
@@ -133,6 +134,12 @@ processarBtn.addEventListener('click', () => {
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);
     }
+});
+
+limparBtn.addEventListener('click', () => {
+    arquivosEscolhidos.splice(0, arquivosEscolhidos.length);
+    galeria.textContent = '';
+    atualizarContador();
 });
 
 const tela = document.createElement('canvas');

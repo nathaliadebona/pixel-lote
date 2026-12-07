@@ -58,6 +58,30 @@ main {
     flex: 1;
 }
 
+.imagens-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#limpar-btn {
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--cor-bordas);
+    border-radius: 0.375rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--cor-texto-secundario);
+    background-color: transparent;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+#limpar-btn:hover,
+#limpar-btn:focus-visible {
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
+}
+
 .painel-imagens input {
     position: absolute;
     opacity: 0;
