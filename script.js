@@ -5,15 +5,13 @@ const contador = document.getElementById('contador');
 const campoLargura = document.getElementById('largura');
 const processarBtn = document.getElementById('processar-btn');
 const marcaDagua = document.getElementById('marca');
-
+const galeria = document.getElementById('miniaturas');
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
 let concluidas = 0;
 
 function mostrarImagens(arquivos) {
-    const galeria = document.getElementById('miniaturas');
-
     for (const arquivo of arquivos) {
         if (!arquivo.type.startsWith('image')) {
             continue;
@@ -21,16 +19,33 @@ function mostrarImagens(arquivos) {
 
         arquivosEscolhidos.push(arquivo);
 
+        const caixa = document.createElement('div');
+        caixa.classList.add('caixa');
+
+        const excluirBtn = document.createElement('button');
+        excluirBtn.classList.add('excluirBtn');
+        excluirBtn.type = 'button';
+        excluirBtn.textContent = '×';
+
         const imagem = document.createElement('img');
         imagem.src = URL.createObjectURL(arquivo);
         imagem.alt = arquivo.name;
 
-        galeria.appendChild(imagem);
-    }
+        caixa.appendChild(imagem);
+        caixa.appendChild(excluirBtn);
+        galeria.appendChild(caixa);
 
-    const quantidade = galeria.children.length;
-    const palavra = quantidade === 1 ? 'imagem' : 'imagens';
-    contador.textContent = `${quantidade} ${palavra}`;
+        excluirBtn.addEventListener('click', () => {
+            caixa.remove();
+
+            const posicao = arquivosEscolhidos.indexOf(arquivo);
+            arquivosEscolhidos.splice(posicao, 1);
+
+            atualizarContador();
+        });
+    }
+    
+    atualizarContador();
 }
 
 function desenharFoto(foto) {
@@ -78,6 +93,12 @@ function processarFoto(arquivo) {
     };
 
     foto.src = URL.createObjectURL(arquivo);
+}
+
+function atualizarContador() {
+    const quantidade = galeria.children.length;
+    const palavra = quantidade === 1 ? 'imagem' : 'imagens';
+    contador.textContent = `${quantidade} ${palavra}`;
 }
 
 deslizante.addEventListener('input', () => {
