@@ -89,6 +89,7 @@ function processarFoto(arquivo) {
             processarBtn.textContent = 'Processar todas';
         
             processarBtn.disabled = false;
+            limparBtn.disabled = false;
         }
 
     };
@@ -130,6 +131,7 @@ processarBtn.addEventListener('click', () => {
     concluidas = 0;
 
     processarBtn.disabled = true;
+    limparBtn.disabled = true;
 
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);

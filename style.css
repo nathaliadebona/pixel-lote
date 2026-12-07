@@ -76,10 +76,15 @@ main {
     transition: border-color 0.2s, color 0.2s;
 }
 
-#limpar-btn:hover,
+#limpar-btn:not(:disabled):hover,
 #limpar-btn:focus-visible {
     border-color: var(--cor-destaque);
     color: var(--cor-destaque);
+}
+
+#limpar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .painel-imagens input {
@@ -166,7 +171,7 @@ input[type="range"] {
     transition: filter 0.2s;
 }
 
-#processar-btn:hover {
+#processar-btn:not(:disabled):hover {
     filter: brightness(0.9);
 }
 
