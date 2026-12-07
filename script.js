@@ -126,6 +126,13 @@ processarBtn.addEventListener('click', () => {
         return;
     }
 
+    const larguraDigitada = Number(campoLargura.value);
+    
+    if (larguraDigitada <= 0) {
+        alert('Digite uma largura maior que 0');
+        return;
+    }
+
     processarBtn.textContent = 'Processando...';
 
     concluidas = 0;
