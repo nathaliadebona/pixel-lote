@@ -203,10 +203,15 @@ input[type="range"] {
     transition: background-color 0.2s, color 0.2s;
 }
 
-.excluirBtn:hover,
+.excluirBtn:not(:disabled):hover,
 .excluirBtn:focus-visible {
     color: var(--cor-fundo);
     background-color: var(--cor-destaque);
+}
+
+.excluirBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 @media (max-width: 48rem) {

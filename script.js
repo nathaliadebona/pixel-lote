@@ -90,6 +90,7 @@ function processarFoto(arquivo) {
         
             processarBtn.disabled = false;
             limparBtn.disabled = false;
+            bloquearExcluir(false);
         }
 
     };
@@ -101,6 +102,14 @@ function atualizarContador() {
     const quantidade = galeria.children.length;
     const palavra = quantidade === 1 ? 'imagem' : 'imagens';
     contador.textContent = `${quantidade} ${palavra}`;
+}
+
+function bloquearExcluir(bloqueado) {
+    const botoes = document.querySelectorAll('.excluirBtn');
+
+    for (const botao of botoes) {
+        botao.disabled = bloqueado;
+    }
 }
 
 deslizante.addEventListener('input', () => {
@@ -139,6 +148,7 @@ processarBtn.addEventListener('click', () => {
 
     processarBtn.disabled = true;
     limparBtn.disabled = true;
+    bloquearExcluir(true);
 
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);
