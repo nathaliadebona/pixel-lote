@@ -5,6 +5,7 @@
     --cor-texto: #EDEEF0;
     --cor-texto-secundario: #9A9EA8;
     --cor-destaque: #C6F25A;
+    --cor-aviso: #F2A65A;
 
     --fonte-titulo: 'Pixelify Sans', sans-serif;
     --fonte-corpo: 'Space Grotesk', sans-serif;
@@ -214,6 +215,10 @@ input[type="range"] {
 
 #valor-economia {
     color: var(--cor-destaque);
+}
+
+#valor-economia.aumento {
+    color: var(--cor-aviso);
 }
 
 .caixa {

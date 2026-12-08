@@ -112,9 +112,11 @@ function processarFoto(arquivo) {
             if (economia < 0) {
                 rotuloEconomia.textContent = 'Aumento';
                 valorEconomia.textContent = `${Math.abs(economia).toFixed(0)}%`;
+                valorEconomia.classList.add('aumento');
             } else {
                 rotuloEconomia.textContent = 'Economia';
                 valorEconomia.textContent = `${economia.toFixed(0)}%`;
+                valorEconomia.classList.remove('aumento');
             }
         }
     };
