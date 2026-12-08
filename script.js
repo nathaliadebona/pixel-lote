@@ -7,10 +7,15 @@ const processarBtn = document.getElementById('processar-btn');
 const marcaDagua = document.getElementById('marca');
 const galeria = document.getElementById('miniaturas');
 const limparBtn = document.getElementById('limpar-btn');
+const resumo = document.getElementById('resumo');
+
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
+
 let concluidas = 0;
+let tamanhoAntes = 0;
+let tamanhoDepois = 0;
 
 function mostrarImagens(arquivos) {
     for (const arquivo of arquivos) {
@@ -84,6 +89,8 @@ function processarFoto(arquivo) {
         downloadLink.click();
 
         concluidas++;
+        tamanhoAntes += arquivo.size;
+        tamanhoDepois += resultado.length * 3 / 4;
 
         if (concluidas === arquivosEscolhidos.length) {
             processarBtn.textContent = 'Processar todas';
@@ -91,8 +98,13 @@ function processarFoto(arquivo) {
             processarBtn.disabled = false;
             limparBtn.disabled = false;
             bloquearExcluir(false);
-        }
 
+            const economia = ((tamanhoAntes - tamanhoDepois) / tamanhoAntes * 100).toFixed(0);
+
+            resumo.textContent = `Antes: ${formatarTamanho(tamanhoAntes)} · Depois: ${formatarTamanho(tamanhoDepois)} · Economia: ${economia}%`;
+            resumo.hidden = false;
+
+        }
     };
 
     foto.src = URL.createObjectURL(arquivo);
@@ -110,6 +122,14 @@ function bloquearExcluir(bloqueado) {
     for (const botao of botoes) {
         botao.disabled = bloqueado;
     }
+}
+
+function formatarTamanho(bytes) {
+    if (bytes < 1024 * 1024) {
+        return `${(bytes / 1024).toFixed(0)} KB`;
+    }
+
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 deslizante.addEventListener('input', () => {
@@ -145,10 +165,13 @@ processarBtn.addEventListener('click', () => {
     processarBtn.textContent = 'Processando...';
 
     concluidas = 0;
+    tamanhoAntes = 0;
+    tamanhoDepois = 0;
 
     processarBtn.disabled = true;
     limparBtn.disabled = true;
     bloquearExcluir(true);
+    resumo.hidden = true;
 
     for (const arquivo of arquivosEscolhidos) {
         processarFoto(arquivo);
