@@ -21,6 +21,7 @@ https://nathaliadebona.github.io/pixel-lote/
 - Botão "Processar todas": processa cada imagem e baixa um arquivo por foto
 - Durante o processamento, o botão mostra "Processando..." e os botões de limpar e remover ficam bloqueados
 - Cada arquivo baixado mantém o nome da foto original, como `praia-pixel-lote.jpg`
+- Resumo ao final do processamento com o tamanho total antes e depois (em KB ou MB) e a economia em porcentagem; se o resultado ficar maior que o original, o rótulo muda para "Aumento" e o valor ganha uma cor de aviso
 - Avisos quando se clica em processar sem nenhuma imagem ou com a largura vazia, zero ou negativa
 - Layout responsivo (celular e computador)
 - Navegação pelo teclado em toda a interface, com destaque ao focar
@@ -33,6 +34,7 @@ https://nathaliadebona.github.io/pixel-lote/
 4. Ajuste a **qualidade**: quanto menor, menor o arquivo.
 5. Se quiser, escreva o texto da **marca-d'água**.
 6. Clique em **Processar todas**. O navegador baixa uma imagem por foto.
+7. Veja o **resumo** abaixo do botão: quanto as fotos pesavam, quanto pesam agora e quanto você economizou.
 
 Se o navegador perguntar se permite baixar vários arquivos, aceite.
 
@@ -44,6 +46,8 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 - O texto da marca-d'água é escrito por cima, depois da foto, se houver texto
 - O `canvas` é convertido em JPEG com a qualidade escolhida e baixado por um link criado pelo JavaScript
 - Como o carregamento de cada foto é assíncrono, um contador de imagens concluídas indica quando o último download terminou e os botões voltam a ser liberados
+- O tamanho "antes" vem do tamanho de cada arquivo escolhido, e o "depois" é estimado a partir do texto em base64 gerado pelo `canvas` (cada 3 bytes viram 4 caracteres)
+- Os totais são somados a cada foto e só aparecem no resumo quando a última termina
 
 ## Limitações
 
@@ -52,6 +56,7 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 - A marca-d'água é branca e fica sempre no mesmo canto, então pode sumir em fotos claras
 - Escolher a mesma foto duas vezes a coloca duas vezes na lista
 - Cada foto é baixada como um arquivo separado, sem opção de `.zip`
+- O tamanho "depois" do resumo é uma estimativa: pode diferir em poucos bytes do arquivo salvo
 
 ## Tecnologias
 
@@ -65,7 +70,7 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 ```
 index.html   Estrutura da página: topo, zona de soltar, galeria e painel de ajustes
 style.css    Estilos, com cores e fontes em variáveis, e a versão para celular
-script.js    Escolha e arrastar de imagens, miniaturas, remoção, canvas, lote e download
+script.js    Escolha e arrastar de imagens, miniaturas, remoção, canvas, lote, download e resumo de tamanho
 ```
 
 ## Rodando localmente
@@ -80,7 +85,7 @@ Não precisa instalar dependências.
 Ideias, ainda não implementadas:
 
 - Baixar tudo em um único `.zip`
-- Mostrar o tamanho do arquivo antes e depois de processar
+- Mostrar o tamanho antes e depois de cada foto, e não só do lote
 - Salvar as configurações (largura, qualidade e marca-d'água) no navegador
 - Escolher a posição, a cor e o tamanho da marca-d'água
 - Escolher o formato de saída (JPEG, PNG ou WebP)
