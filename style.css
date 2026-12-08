@@ -180,6 +180,42 @@ input[type="range"] {
     cursor: not-allowed;
 }
 
+#resumo[hidden] {
+    display: none;
+}
+
+#resumo {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 0.0625rem solid var(--cor-bordas);
+}
+
+.resumo-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+}
+
+.resumo-rotulo {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--cor-texto-secundario);
+}
+
+.resumo-valor {
+    font-family: var(--fonte-titulo);
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+#valor-economia {
+    color: var(--cor-destaque);
+}
+
 .caixa {
     position: relative;
 }
