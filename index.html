@@ -44,6 +44,20 @@
             <label for="marca">Marca-d'água</label>
             <input type="text" name="marca" id="marca" placeholder="@seunome">
 
+            <label for="posicao-horizontal">Posição horizontal</label>
+            <select name="posicao-horizontal" id="posicao-horizontal">
+                <option value="left">Esquerda</option>
+                <option value="center">Centro</option>
+                <option value="right">Direita</option>
+            </select>
+
+            <label for="posicao-vertical">Posição vertical</label>
+            <select name="posicao-vertical" id="posicao-vertical">
+                <option value="top">Topo</option>
+                <option value="middle">Meio</option>
+                <option value="bottom" selected>Base</option>
+            </select>
+
             <button type="button" id="processar-btn">Processar todas</button>
             
             <div id="resumo" hidden aria-live="polite">

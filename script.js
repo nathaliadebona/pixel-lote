@@ -12,6 +12,8 @@ const valorAntes = document.getElementById('valor-antes');
 const valorDepois = document.getElementById('valor-depois');
 const valorEconomia = document.getElementById('valor-economia');
 const rotuloEconomia = document.getElementById('rotulo-economia');
+const posicaoHorizontal = document.getElementById('posicao-horizontal');
+const posicaoVertical = document.getElementById('posicao-vertical');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -61,7 +63,8 @@ function mostrarImagens(arquivos) {
 function desenharFoto(foto) {
     const novaLargura = Math.min(Number(campoLargura.value), foto.width);
     const novaAltura = Math.round(foto.height * novaLargura / foto.width);
-    
+    const margem = 20;
+
     tela.width = novaLargura;
     tela.height = novaAltura;
 
@@ -70,7 +73,29 @@ function desenharFoto(foto) {
     if (marcaDagua.value.trim()) {
         pincel.font = '24px sans-serif';
         pincel.fillStyle = 'white';
-        pincel.fillText(marcaDagua.value, 20, novaAltura - 20);
+        pincel.textAlign = posicaoHorizontal.value;
+        pincel.textBaseline = posicaoVertical.value;
+
+        let x;
+        let y;
+
+        if (posicaoHorizontal.value === 'left') {
+            x = margem;
+        } else if (posicaoHorizontal.value === 'center') {
+            x = novaLargura / 2;
+        } else {
+            x = novaLargura - margem;
+        }
+
+        if (posicaoVertical.value === 'top') {
+            y = margem;
+        } else if (posicaoVertical.value === 'middle') {
+            y = novaAltura / 2;
+        } else {
+            y = novaAltura - margem;
+        }
+
+        pincel.fillText(marcaDagua.value, x, y);
     }
 }
 
