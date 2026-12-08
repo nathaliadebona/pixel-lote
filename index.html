@@ -46,7 +46,22 @@
 
             <button type="button" id="processar-btn">Processar todas</button>
             
-            <p id="resumo" hidden aria-live="polite"></p>
+            <div id="resumo" hidden aria-live="polite">
+                <div class="resumo-item">
+                    <span class="resumo-rotulo">Antes</span>
+                    <span class="resumo-valor" id="valor-antes"></span>
+                </div>
+
+                <div class="resumo-item">
+                    <span class="resumo-rotulo">Depois</span>
+                    <span class="resumo-valor" id="valor-depois"></span>
+                </div>
+
+                <div class="resumo-item">
+                    <span class="resumo-rotulo">Economia</span>
+                    <span class="resumo-valor" id="valor-economia"></span>
+                </div>
+            </div>
         </aside>
     </main>
 

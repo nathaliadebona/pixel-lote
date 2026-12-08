@@ -8,6 +8,9 @@ const marcaDagua = document.getElementById('marca');
 const galeria = document.getElementById('miniaturas');
 const limparBtn = document.getElementById('limpar-btn');
 const resumo = document.getElementById('resumo');
+const valorAntes = document.getElementById('valor-antes');
+const valorDepois = document.getElementById('valor-depois');
+const valorEconomia = document.getElementById('valor-economia');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -101,9 +104,10 @@ function processarFoto(arquivo) {
 
             const economia = ((tamanhoAntes - tamanhoDepois) / tamanhoAntes * 100).toFixed(0);
 
-            resumo.textContent = `Antes: ${formatarTamanho(tamanhoAntes)} · Depois: ${formatarTamanho(tamanhoDepois)} · Economia: ${economia}%`;
+            valorAntes.textContent = formatarTamanho(tamanhoAntes);
+            valorDepois.textContent = formatarTamanho(tamanhoDepois);
+            valorEconomia.textContent = `${economia}%`;
             resumo.hidden = false;
-
         }
     };
 
