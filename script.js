@@ -11,6 +11,7 @@ const resumo = document.getElementById('resumo');
 const valorAntes = document.getElementById('valor-antes');
 const valorDepois = document.getElementById('valor-depois');
 const valorEconomia = document.getElementById('valor-economia');
+const rotuloEconomia = document.getElementById('rotulo-economia');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -102,12 +103,19 @@ function processarFoto(arquivo) {
             limparBtn.disabled = false;
             bloquearExcluir(false);
 
-            const economia = ((tamanhoAntes - tamanhoDepois) / tamanhoAntes * 100).toFixed(0);
+            const economia = (tamanhoAntes - tamanhoDepois) / tamanhoAntes * 100;
 
             valorAntes.textContent = formatarTamanho(tamanhoAntes);
             valorDepois.textContent = formatarTamanho(tamanhoDepois);
-            valorEconomia.textContent = `${economia}%`;
             resumo.hidden = false;
+
+            if (economia < 0) {
+                rotuloEconomia.textContent = 'Aumento';
+                valorEconomia.textContent = `${Math.abs(economia).toFixed(0)}%`;
+            } else {
+                rotuloEconomia.textContent = 'Economia';
+                valorEconomia.textContent = `${economia.toFixed(0)}%`;
+            }
         }
     };
 
