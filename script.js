@@ -129,7 +129,7 @@ function formatarTamanho(bytes) {
         return `${(bytes / 1024).toFixed(0)} KB`;
     }
 
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`;
 }
 
 deslizante.addEventListener('input', () => {
@@ -182,6 +182,8 @@ limparBtn.addEventListener('click', () => {
     arquivosEscolhidos.splice(0, arquivosEscolhidos.length);
     galeria.textContent = '';
     atualizarContador();
+
+    resumo.hidden = true;
 });
 
 const tela = document.createElement('canvas');
