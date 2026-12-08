@@ -93,9 +93,9 @@ Ideias, ainda não implementadas:
 ## Prints
 
 ### Desktop
-Zona de soltar e miniaturas à esquerda, painel de ajustes à direita.
+Zona de soltar e miniaturas à esquerda, painel de ajustes à direita, com o resumo de tamanho depois de processar.
 
-![Pixel Lote no computador: topo com o contador de 3 imagens, título Imagens com o botão Limpar tudo, zona de soltar, três miniaturas de paisagens com o botão × no canto e o painel de ajustes com largura, qualidade, marca-d'água e o botão Processar todas](screenshots/desktop.png)
+![Pixel Lote no computador: topo com o contador de 3 imagens, título Imagens com o botão Limpar tudo, zona de soltar, três miniaturas de paisagens com o botão × no canto e o painel de ajustes com largura, qualidade, marca-d'água preenchida e o botão Processar todas, e abaixo dele o resumo com o tamanho antes, depois e a economia de 96% em verde-limão](screenshots/desktop.png)
 
 ### Zona de soltar
 A borda fica verde ao passar o mouse, ao arrastar ou ao focar pelo teclado.
