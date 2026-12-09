@@ -130,6 +130,9 @@ function processarFoto(arquivo) {
         downloadLink.click();
 
         concluidas++;
+
+        atualizarProgresso();
+
         tamanhoAntes += arquivo.size;
         tamanhoDepois += resultado.length * 3 / 4;
 
@@ -183,6 +186,10 @@ function formatarTamanho(bytes) {
     return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`;
 }
 
+function atualizarProgresso() {
+    processarBtn.textContent = `Processando ${concluidas} de ${arquivosEscolhidos.length}...`;
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -213,11 +220,11 @@ processarBtn.addEventListener('click', () => {
         return;
     }
 
-    processarBtn.textContent = 'Processando...';
-
     concluidas = 0;
     tamanhoAntes = 0;
     tamanhoDepois = 0;
+
+    atualizarProgresso();
 
     processarBtn.disabled = true;
     limparBtn.disabled = true;
