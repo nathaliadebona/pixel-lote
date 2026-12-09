@@ -44,25 +44,31 @@
             <label for="marca">Marca-d'água</label>
             <input type="text" name="marca" id="marca" placeholder="@seunome">
 
-            <label for="posicao-horizontal">Posição horizontal</label>
-            <select name="posicao-horizontal" id="posicao-horizontal">
-                <option value="left">Esquerda</option>
-                <option value="center">Centro</option>
-                <option value="right">Direita</option>
-            </select>
+            <details>
+                <summary>Estilos da marca-d'água</summary>
 
-            <label for="posicao-vertical">Posição vertical</label>
-            <select name="posicao-vertical" id="posicao-vertical">
-                <option value="top">Topo</option>
-                <option value="middle">Meio</option>
-                <option value="bottom" selected>Base</option>
-            </select>
+                <div class="ajustes-marca">
+                    <label for="posicao-horizontal">Posição horizontal</label>
+                    <select name="posicao-horizontal" id="posicao-horizontal">
+                        <option value="left">Esquerda</option>
+                        <option value="center">Centro</option>
+                        <option value="right">Direita</option>
+                    </select>
 
-            <label for="cor-marca">Cor</label>
-            <input type="color" id="cor-marca" value="#ffffff">
+                    <label for="posicao-vertical">Posição vertical</label>
+                    <select name="posicao-vertical" id="posicao-vertical">
+                        <option value="top">Topo</option>
+                        <option value="middle">Meio</option>
+                        <option value="bottom" selected>Base</option>
+                    </select>
 
-            <label for="opacidade-marca">Opacidade: <span id="opacidade-porcentagem">100</span>%</label>
-            <input type="range" id="opacidade-marca" min="10" max="100" value="100">
+                    <label for="cor-marca">Cor</label>
+                    <input type="color" id="cor-marca" value="#ffffff">
+
+                    <label for="opacidade-marca">Opacidade: <span id="opacidade-porcentagem">100</span>%</label>
+                    <input type="range" id="opacidade-marca" min="10" max="100" value="100">
+                </div>
+            </details>
 
             <button type="button" id="processar-btn">Processar todas</button>
             
