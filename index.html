@@ -58,6 +58,12 @@
                 <option value="bottom" selected>Base</option>
             </select>
 
+            <label for="cor-marca">Cor</label>
+            <input type="color" id="cor-marca" value="#ffffff">
+
+            <label for="opacidade-marca">Opacidade: <span id="opacidade-porcentagem">100</span>%</label>
+            <input type="range" id="opacidade-marca" min="10" max="100" value="100">
+
             <button type="button" id="processar-btn">Processar todas</button>
             
             <div id="resumo" hidden aria-live="polite">

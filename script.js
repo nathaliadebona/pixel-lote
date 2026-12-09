@@ -14,6 +14,9 @@ const valorEconomia = document.getElementById('valor-economia');
 const rotuloEconomia = document.getElementById('rotulo-economia');
 const posicaoHorizontal = document.getElementById('posicao-horizontal');
 const posicaoVertical = document.getElementById('posicao-vertical');
+const corMarca = document.getElementById('cor-marca');
+const opacidadeMarca = document.getElementById('opacidade-marca');
+const opacidadePorcentagem = document.getElementById('opacidade-porcentagem');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -72,7 +75,6 @@ function desenharFoto(foto) {
 
     if (marcaDagua.value.trim()) {
         pincel.font = '24px sans-serif';
-        pincel.fillStyle = 'white';
         pincel.textAlign = posicaoHorizontal.value;
         pincel.textBaseline = posicaoVertical.value;
 
@@ -95,7 +97,10 @@ function desenharFoto(foto) {
             y = novaAltura - margem;
         }
 
+        pincel.fillStyle = corMarca.value;
+        pincel.globalAlpha = opacidadeMarca.value / 100;
         pincel.fillText(marcaDagua.value, x, y);
+
     }
 }
 
@@ -223,6 +228,10 @@ limparBtn.addEventListener('click', () => {
     atualizarContador();
 
     resumo.hidden = true;
+});
+
+opacidadeMarca.addEventListener('input', () => {
+    opacidadePorcentagem.textContent = opacidadeMarca.value;
 });
 
 const tela = document.createElement('canvas');
