@@ -145,7 +145,8 @@ main {
 }
 
 input[type="number"],
-input[type="text"] {
+input[type="text"],
+select {
     padding: 0.625rem;
     border: 0.0625rem solid var(--cor-bordas);
     border-radius: 0.375rem;
@@ -156,6 +157,11 @@ input[type="text"] {
 
 input[type="range"] {
     accent-color: var(--cor-destaque);
+    cursor: pointer;
+}
+
+select {
+    color-scheme: dark;
     cursor: pointer;
 }
 
