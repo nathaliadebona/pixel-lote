@@ -32,6 +32,14 @@ function mostrarImagens(arquivos) {
             continue;
         }
 
+        const repetida = arquivosEscolhidos.some((existente) => 
+            existente.name === arquivo.name && existente.size === arquivo.size
+        );
+
+        if (repetida) {
+            continue;
+        }
+
         arquivosEscolhidos.push(arquivo);
 
         const caixa = document.createElement('div');
@@ -100,7 +108,6 @@ function desenharFoto(foto) {
         pincel.fillStyle = corMarca.value;
         pincel.globalAlpha = opacidadeMarca.value / 100;
         pincel.fillText(marcaDagua.value, x, y);
-
     }
 }
 
