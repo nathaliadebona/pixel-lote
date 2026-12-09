@@ -71,20 +71,22 @@ function mostrarImagens(arquivos) {
     atualizarContador();
 }
 
-function desenharFoto(foto) {
+function desenharFoto(foto, canvasAlvo) {
+    const pincelAlvo = canvasAlvo.getContext('2d');
+
     const novaLargura = Math.min(Number(campoLargura.value), foto.width);
     const novaAltura = Math.round(foto.height * novaLargura / foto.width);
     const margem = 20;
 
-    tela.width = novaLargura;
-    tela.height = novaAltura;
+    canvasAlvo.width = novaLargura;
+    canvasAlvo.height = novaAltura;
 
-    pincel.drawImage(foto, 0, 0, novaLargura, novaAltura);
+    pincelAlvo.drawImage(foto, 0, 0, novaLargura, novaAltura);
 
     if (marcaDagua.value.trim()) {
-        pincel.font = '24px sans-serif';
-        pincel.textAlign = posicaoHorizontal.value;
-        pincel.textBaseline = posicaoVertical.value;
+        pincelAlvo.font = '24px sans-serif';
+        pincelAlvo.textAlign = posicaoHorizontal.value;
+        pincelAlvo.textBaseline = posicaoVertical.value;
 
         let x;
         let y;
@@ -105,9 +107,9 @@ function desenharFoto(foto) {
             y = novaAltura - margem;
         }
 
-        pincel.fillStyle = corMarca.value;
-        pincel.globalAlpha = opacidadeMarca.value / 100;
-        pincel.fillText(marcaDagua.value, x, y);
+        pincelAlvo.fillStyle = corMarca.value;
+        pincelAlvo.globalAlpha = opacidadeMarca.value / 100;
+        pincelAlvo.fillText(marcaDagua.value, x, y);
     }
 }
 
@@ -115,7 +117,7 @@ function processarFoto(arquivo) {
     const foto = new Image();
 
     foto.onload = () => {
-        desenharFoto(foto);
+        desenharFoto(foto, tela);
 
         const qualidade = Number(deslizante.value) / 100;
 
@@ -261,7 +263,6 @@ opacidadeMarca.addEventListener('input', () => {
 });
 
 const tela = document.createElement('canvas');
-const pincel = tela.getContext('2d');
 
 lembrarCampo(campoLargura, 'largura');
 lembrarCampo(marcaDagua, 'marca');
