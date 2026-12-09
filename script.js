@@ -190,6 +190,18 @@ function atualizarProgresso() {
     processarBtn.textContent = `Processando ${concluidas} de ${arquivosEscolhidos.length}...`;
 }
 
+function lembrarCampo(campo, chave) {
+    campo.addEventListener('input', () => {
+        localStorage.setItem(chave, campo.value);
+    });
+
+    const salvo = localStorage.getItem(chave);
+
+    if (salvo !== null) {
+        campo.value = salvo;
+    }
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -250,3 +262,15 @@ opacidadeMarca.addEventListener('input', () => {
 
 const tela = document.createElement('canvas');
 const pincel = tela.getContext('2d');
+
+lembrarCampo(campoLargura, 'largura');
+lembrarCampo(marcaDagua, 'marca');
+lembrarCampo(posicaoHorizontal, 'posicao-horizontal');
+lembrarCampo(posicaoVertical, 'posicao-vertical');
+lembrarCampo(corMarca, 'cor');
+
+lembrarCampo(deslizante, 'qualidade');
+porcentagem.textContent = deslizante.value;
+
+lembrarCampo(opacidadeMarca, 'opacidade');
+opacidadePorcentagem.textContent = opacidadeMarca.value;
