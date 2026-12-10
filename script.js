@@ -17,6 +17,8 @@ const posicaoVertical = document.getElementById('posicao-vertical');
 const corMarca = document.getElementById('cor-marca');
 const opacidadeMarca = document.getElementById('opacidade-marca');
 const opacidadePorcentagem = document.getElementById('opacidade-porcentagem');
+const areaPrevia = document.getElementById('area-previa');
+const canvasPrevia = document.getElementById('previa');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -25,6 +27,8 @@ const arquivosEscolhidos = [];
 let concluidas = 0;
 let tamanhoAntes = 0;
 let tamanhoDepois = 0;
+let fotoPrevia = null;
+let desenhoAgendado = false;
 
 function mostrarImagens(arquivos) {
     for (const arquivo of arquivos) {
@@ -65,10 +69,12 @@ function mostrarImagens(arquivos) {
             arquivosEscolhidos.splice(posicao, 1);
 
             atualizarContador();
+            carregarPrevia();
         });
     }
 
     atualizarContador();
+    carregarPrevia();
 }
 
 function desenharFoto(foto, canvasAlvo) {
@@ -204,6 +210,45 @@ function lembrarCampo(campo, chave) {
     }
 }
 
+function desenharPrevia() {
+    if (fotoPrevia === null) {
+        return;
+    }
+
+    desenharFoto(fotoPrevia, canvasPrevia);
+}
+
+function carregarPrevia() {
+    if (arquivosEscolhidos.length === 0) {
+        fotoPrevia = null;
+        areaPrevia.hidden = true;
+        return;
+    }
+
+    const foto = new Image();
+
+    foto.onload = () => {
+        fotoPrevia = foto;
+        areaPrevia.hidden = false;
+        desenharPrevia();
+    };
+
+    foto.src = URL.createObjectURL(arquivosEscolhidos[0]);
+}
+
+function agendarPrevia() {
+    if (desenhoAgendado) {
+        return;
+    }
+
+    desenhoAgendado = true;
+
+    requestAnimationFrame(() => {
+        desenhoAgendado = false;
+        desenharPrevia();
+    });
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -254,6 +299,7 @@ limparBtn.addEventListener('click', () => {
     arquivosEscolhidos.splice(0, arquivosEscolhidos.length);
     galeria.textContent = '';
     atualizarContador();
+    carregarPrevia();
 
     resumo.hidden = true;
 });
@@ -263,6 +309,12 @@ opacidadeMarca.addEventListener('input', () => {
 });
 
 const tela = document.createElement('canvas');
+
+const camposDaPrevia = [ campoLargura, marcaDagua, posicaoHorizontal, posicaoVertical, corMarca, opacidadeMarca ];
+
+for (const campo of camposDaPrevia) {
+    campo.addEventListener('input', agendarPrevia);
+}
 
 lembrarCampo(campoLargura, 'largura');
 lembrarCampo(marcaDagua, 'marca');
