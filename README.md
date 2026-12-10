@@ -25,6 +25,7 @@ https://nathaliadebona.github.io/pixel-lote/
 - Botão "Processar todas": processa cada imagem e baixa um arquivo por foto
 - Durante o processamento, o botão mostra o andamento ("Processando 2 de 5...") e os botões de limpar e remover ficam bloqueados
 - Cada arquivo baixado mantém o nome da foto original, como `praia-pixel-lote.jpg` (ou `.png`, `.webp`, conforme o formato)
+- Depois de processar, cada miniatura mostra o tamanho da própria foto antes e depois (por exemplo, `2,4 MB → 310 KB`)
 - Resumo ao final do processamento com o tamanho total antes e depois (em KB ou MB) e a economia em porcentagem; se o resultado ficar maior que o original, o rótulo muda para "Aumento" e o valor ganha uma cor de aviso
 - Avisos quando se clica em processar sem nenhuma imagem ou com a largura vazia, zero ou negativa
 - Layout responsivo (celular e computador)
@@ -45,6 +46,7 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 ## Como funciona
 
 - Os arquivos escolhidos ficam guardados em uma lista, e cada miniatura tem um botão que a tira da tela e da lista
+- Um `Map` liga cada arquivo à sua miniatura, para que o tamanho de cada foto seja escrito na caixa certa depois de processar; os pares saem do `Map` ao remover uma foto ou limpar tudo
 - A nova largura é a menor entre a largura pedida e a original, e a altura é calculada pela proporção e arredondada
 - Uma única função desenha a foto em qualquer `canvas`: no novo tamanho, com a marca-d'água por cima, se houver texto. A posição vira `textAlign` e `textBaseline`, a cor vira `fillStyle` e a opacidade vira `globalAlpha`
 - Para processar, ela desenha em um `canvas` escondido; para a prévia, desenha no `canvas` da tela
@@ -92,7 +94,6 @@ Não precisa instalar dependências.
 Ideias, ainda não implementadas:
 
 - Baixar tudo em um único `.zip`
-- Mostrar o tamanho antes e depois de cada foto, e não só do lote
 - Escolher o tamanho da letra da marca-d'água
 - Usar uma imagem (logo) como marca-d'água
 - Botão para restaurar as configurações padrão
@@ -100,9 +101,9 @@ Ideias, ainda não implementadas:
 ## Prints
 
 ### Desktop
-Zona de soltar, miniaturas e a prévia ao vivo à esquerda; painel de ajustes à direita, com o bloco de estilos da marca-d'água fechado.
+Zona de soltar, miniaturas com o tamanho de cada foto e a prévia ao vivo à esquerda; painel de ajustes à direita, com o bloco de estilos da marca-d'água aberto e o resumo do lote depois de processar.
 
-![Pixel Lote no computador: topo com o contador de 3 imagens, título Imagens com o botão Limpar tudo, zona de soltar, três miniaturas de paisagens com o botão × no canto e, abaixo, a prévia da primeira foto com a marca-d'água @nathaliadebona no centro do topo. À direita, o painel de ajustes com largura, qualidade, marca-d'água, o bloco Estilos da marca-d'água fechado, o formato de saída WebP e o botão Processar todas em verde-limão](screenshots/desktop.png)
+![Pixel Lote no computador: topo com o contador de 3 imagens, título Imagens com o botão Limpar tudo, zona de soltar e três miniaturas de paisagens com o botão × no canto, cada uma com o tamanho antes e depois embaixo (4,5 MB → 1,3 MB, 1,6 MB → 745 KB e 6,3 MB → 1,2 MB). Abaixo, a prévia da primeira foto com a marca-d'água @nathaliadebona no centro do topo. À direita, o painel de ajustes com largura, qualidade, marca-d'água, os estilos abertos (posição horizontal, posição vertical, cor e opacidade), o formato de saída WebP e o botão Processar todas, com o resumo mostrando 12,3 MB antes, 3,2 MB depois e a economia de 74% em verde-limão](screenshots/desktop.png)
 
 ### Zona de soltar
 A borda fica verde ao passar o mouse, ao arrastar ou ao focar pelo teclado.
