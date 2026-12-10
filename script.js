@@ -19,6 +19,7 @@ const opacidadeMarca = document.getElementById('opacidade-marca');
 const opacidadePorcentagem = document.getElementById('opacidade-porcentagem');
 const areaPrevia = document.getElementById('area-previa');
 const canvasPrevia = document.getElementById('previa');
+const formatoSaida = document.getElementById('formato-saida');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -123,18 +124,20 @@ function processarFoto(arquivo) {
     const foto = new Image();
 
     foto.onload = () => {
+        const formato = formatoSaida.value;
+
         desenharFoto(foto, tela);
 
         const qualidade = Number(deslizante.value) / 100;
 
-        const resultado = tela.toDataURL('image/jpeg', qualidade);
+        const resultado = tela.toDataURL(`image/${formato}`, qualidade);
 
         const posicaoPonto = arquivo.name.lastIndexOf('.');
         const nomeSemExtensao = arquivo.name.slice(0, posicaoPonto);
 
         const downloadLink = document.createElement('a');
         downloadLink.href = resultado;
-        downloadLink.download = `${nomeSemExtensao}-pixel-lote.jpg`;
+        downloadLink.download = `${nomeSemExtensao}-pixel-lote.${formato}`;
         downloadLink.click();
 
         concluidas++;
@@ -321,6 +324,7 @@ lembrarCampo(marcaDagua, 'marca');
 lembrarCampo(posicaoHorizontal, 'posicao-horizontal');
 lembrarCampo(posicaoVertical, 'posicao-vertical');
 lembrarCampo(corMarca, 'cor');
+lembrarCampo(formatoSaida, 'formato');
 
 lembrarCampo(deslizante, 'qualidade');
 porcentagem.textContent = deslizante.value;
