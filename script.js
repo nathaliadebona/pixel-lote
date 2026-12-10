@@ -25,6 +25,8 @@ const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
 
+const caixasPorArquivo = new Map();
+
 let concluidas = 0;
 let tamanhoAntes = 0;
 let tamanhoDepois = 0;
@@ -50,6 +52,8 @@ function mostrarImagens(arquivos) {
         const caixa = document.createElement('div');
         caixa.classList.add('caixa');
 
+        caixasPorArquivo.set(arquivo, caixa);
+
         const excluirBtn = document.createElement('button');
         excluirBtn.classList.add('excluirBtn');
         excluirBtn.type = 'button';
@@ -68,6 +72,7 @@ function mostrarImagens(arquivos) {
 
             const posicao = arquivosEscolhidos.indexOf(arquivo);
             arquivosEscolhidos.splice(posicao, 1);
+            caixasPorArquivo.delete(arquivo);
 
             atualizarContador();
             carregarPrevia();
@@ -145,7 +150,18 @@ function processarFoto(arquivo) {
         atualizarProgresso();
 
         tamanhoAntes += arquivo.size;
-        tamanhoDepois += resultado.length * 3 / 4;
+
+        const tamanhoDestaFoto = resultado.length * 3 / 4;
+
+        tamanhoDepois += tamanhoDestaFoto;
+
+        const caixa = caixasPorArquivo.get(arquivo);
+
+        const textoTamanho = document.createElement('span');
+        textoTamanho.classList.add('tamanho-foto');
+        textoTamanho.textContent = `${formatarTamanho(arquivo.size)} → ${formatarTamanho(tamanhoDestaFoto)}`;
+
+        caixa.appendChild(textoTamanho);
 
         if (concluidas === arquivosEscolhidos.length) {
             processarBtn.textContent = 'Processar todas';
@@ -260,6 +276,14 @@ function atualizarQualidade() {
     }
 }
 
+function limparTamanhos() {
+    const textos = document.querySelectorAll('.tamanho-foto');
+
+    for (const texto of textos) {
+        texto.remove();
+    }
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -294,6 +318,7 @@ processarBtn.addEventListener('click', () => {
     tamanhoAntes = 0;
     tamanhoDepois = 0;
 
+    limparTamanhos();
     atualizarProgresso();
 
     processarBtn.disabled = true;
@@ -313,6 +338,8 @@ limparBtn.addEventListener('click', () => {
     carregarPrevia();
 
     resumo.hidden = true;
+
+    caixasPorArquivo.clear();
 });
 
 opacidadeMarca.addEventListener('input', () => {
