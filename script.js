@@ -252,6 +252,14 @@ function agendarPrevia() {
     });
 }
 
+function atualizarQualidade() {
+    if (formatoSaida.value === 'png') {
+        deslizante.disabled = true;
+    } else {
+        deslizante.disabled = false;
+    }
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -311,6 +319,10 @@ opacidadeMarca.addEventListener('input', () => {
     opacidadePorcentagem.textContent = opacidadeMarca.value;
 });
 
+formatoSaida.addEventListener('input', () => {
+    atualizarQualidade();        
+});
+
 const tela = document.createElement('canvas');
 
 const camposDaPrevia = [ campoLargura, marcaDagua, posicaoHorizontal, posicaoVertical, corMarca, opacidadeMarca ];
@@ -331,3 +343,5 @@ porcentagem.textContent = deslizante.value;
 
 lembrarCampo(opacidadeMarca, 'opacidade');
 opacidadePorcentagem.textContent = opacidadeMarca.value;
+
+atualizarQualidade();
