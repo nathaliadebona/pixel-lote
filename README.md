@@ -22,6 +22,7 @@ https://nathaliadebona.github.io/pixel-lote/
 - Estilos da marca-d'água em um bloco que abre e fecha: posição horizontal (esquerda, centro, direita), posição vertical (topo, meio, base), cor e opacidade
 - Prévia ao vivo da primeira imagem da lista, que se atualiza enquanto você muda o texto, a posição, a cor, a opacidade ou a largura
 - As configurações do painel ficam salvas no navegador e voltam quando a página é aberta de novo
+- Botão **Restaurar padrão**, que devolve todas as configurações ao início sem perder as fotos escolhidas
 - Botão "Processar todas": processa cada imagem e baixa um arquivo por foto
 - Durante o processamento, o botão mostra o andamento ("Processando 2 de 5...") e os botões de limpar e remover ficam bloqueados
 - Cada arquivo baixado mantém o nome da foto original, como `praia-pixel-lote.jpg` (ou `.png`, `.webp`, conforme o formato)
@@ -53,6 +54,7 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 - A prévia guarda a primeira foto da lista e redesenha quando um campo do painel muda, no máximo uma vez por quadro (`requestAnimationFrame`), para o seletor de cor não travar
 - O `canvas` é convertido para o formato escolhido (`image/jpeg`, `image/png` ou `image/webp`) e baixado por um link criado pelo JavaScript
 - As configurações são gravadas no `localStorage` a cada mudança e lidas quando a página abre
+- Uma lista de padrões guarda, para cada campo, a chave do `localStorage` e o valor inicial; ao restaurar, o app percorre a lista, devolve o valor, apaga a chave com `removeItem` e atualiza os textos de porcentagem, o deslizante de qualidade e a prévia, sem recarregar a página
 - Como o carregamento de cada foto é assíncrono, um contador de imagens concluídas indica quando o último download terminou e os botões voltam a ser liberados
 - O tamanho "antes" vem do tamanho de cada arquivo escolhido, e o "depois" é estimado a partir do texto em base64 gerado pelo `canvas` (cada 3 bytes viram 4 caracteres)
 - Os totais são somados a cada foto e só aparecem no resumo quando a última termina
@@ -96,7 +98,6 @@ Ideias, ainda não implementadas:
 - Baixar tudo em um único `.zip`
 - Escolher o tamanho da letra da marca-d'água
 - Usar uma imagem (logo) como marca-d'água
-- Botão para restaurar as configurações padrão
 
 ## Prints
 
