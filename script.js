@@ -20,12 +20,24 @@ const opacidadePorcentagem = document.getElementById('opacidade-porcentagem');
 const areaPrevia = document.getElementById('area-previa');
 const canvasPrevia = document.getElementById('previa');
 const formatoSaida = document.getElementById('formato-saida');
+const restaurarBtn = document.getElementById('restaurar-btn');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
 
 const caixasPorArquivo = new Map();
+
+const padroes = [
+    { campo: campoLargura, chave: 'largura', valor: '1080' },
+    { campo: marcaDagua, chave: 'marca', valor: '' },
+    { campo: posicaoHorizontal, chave: 'posicao-horizontal', valor: 'left' },
+    { campo: posicaoVertical, chave: 'posicao-vertical', valor: 'bottom' },
+    { campo: corMarca, chave: 'cor', valor: '#ffffff' },
+    { campo: formatoSaida, chave: 'formato', valor: 'jpeg' },
+    { campo: deslizante, chave: 'qualidade', valor: '80' },
+    { campo: opacidadeMarca, chave: 'opacidade', valor: '100' }
+];
 
 let concluidas = 0;
 let tamanhoAntes = 0;
@@ -348,6 +360,18 @@ opacidadeMarca.addEventListener('input', () => {
 
 formatoSaida.addEventListener('input', () => {
     atualizarQualidade();        
+});
+
+restaurarBtn.addEventListener('click', () => {
+    for (const padrao of padroes) {
+        padrao.campo.value = padrao.valor;
+        localStorage.removeItem(padrao.chave);
+    }
+
+    porcentagem.textContent = deslizante.value;
+    opacidadePorcentagem.textContent = opacidadeMarca.value;
+    atualizarQualidade();
+    agendarPrevia();
 });
 
 const tela = document.createElement('canvas');

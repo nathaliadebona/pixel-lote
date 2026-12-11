@@ -65,7 +65,8 @@ main {
     justify-content: space-between;
 }
 
-#limpar-btn {
+#limpar-btn,
+#restaurar-btn {
     padding: 0.5rem 0.75rem;
     border: 0.0625rem solid var(--cor-bordas);
     border-radius: 0.375rem;
@@ -78,7 +79,9 @@ main {
 }
 
 #limpar-btn:not(:disabled):hover,
-#limpar-btn:focus-visible {
+#limpar-btn:focus-visible,
+#restaurar-btn:hover,
+#restaurar-btn:focus-visible {
     border-color: var(--cor-destaque);
     color: var(--cor-destaque);
 }
