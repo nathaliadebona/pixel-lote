@@ -21,6 +21,8 @@ const areaPrevia = document.getElementById('area-previa');
 const canvasPrevia = document.getElementById('previa');
 const formatoSaida = document.getElementById('formato-saida');
 const restaurarBtn = document.getElementById('restaurar-btn');
+const tamanhoMarca = document.getElementById('tamanho-marca');
+const tamanhoPx = document.getElementById('tamanho-px');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -36,7 +38,8 @@ const padroes = [
     { campo: corMarca, chave: 'cor', valor: '#ffffff' },
     { campo: formatoSaida, chave: 'formato', valor: 'jpeg' },
     { campo: deslizante, chave: 'qualidade', valor: '80' },
-    { campo: opacidadeMarca, chave: 'opacidade', valor: '100' }
+    { campo: opacidadeMarca, chave: 'opacidade', valor: '100' },
+    { campo: tamanhoMarca, chave: 'tamanho', valor: '24' }
 ];
 
 let concluidas = 0;
@@ -108,7 +111,7 @@ function desenharFoto(foto, canvasAlvo) {
     pincelAlvo.drawImage(foto, 0, 0, novaLargura, novaAltura);
 
     if (marcaDagua.value.trim()) {
-        pincelAlvo.font = '24px sans-serif';
+        pincelAlvo.font = `${tamanhoMarca.value}px sans-serif`;
         pincelAlvo.textAlign = posicaoHorizontal.value;
         pincelAlvo.textBaseline = posicaoVertical.value;
 
@@ -370,13 +373,18 @@ restaurarBtn.addEventListener('click', () => {
 
     porcentagem.textContent = deslizante.value;
     opacidadePorcentagem.textContent = opacidadeMarca.value;
+    tamanhoPx.textContent = tamanhoMarca.value;
     atualizarQualidade();
     agendarPrevia();
 });
 
+tamanhoMarca.addEventListener('input', () => {
+    tamanhoPx.textContent = tamanhoMarca.value;
+});
+
 const tela = document.createElement('canvas');
 
-const camposDaPrevia = [ campoLargura, marcaDagua, posicaoHorizontal, posicaoVertical, corMarca, opacidadeMarca ];
+const camposDaPrevia = [ campoLargura, marcaDagua, posicaoHorizontal, posicaoVertical, corMarca, opacidadeMarca, tamanhoMarca ];
 
 for (const campo of camposDaPrevia) {
     campo.addEventListener('input', agendarPrevia);
@@ -394,5 +402,8 @@ porcentagem.textContent = deslizante.value;
 
 lembrarCampo(opacidadeMarca, 'opacidade');
 opacidadePorcentagem.textContent = opacidadeMarca.value;
+
+lembrarCampo(tamanhoMarca, 'tamanho');
+tamanhoPx.textContent = tamanhoMarca.value;
 
 atualizarQualidade();
