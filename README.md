@@ -23,9 +23,10 @@ https://nathaliadebona.github.io/pixel-lote/
 - Prévia ao vivo da primeira imagem da lista, que se atualiza enquanto você muda o texto, a posição, a cor, a opacidade ou a largura
 - As configurações do painel ficam salvas no navegador e voltam quando a página é aberta de novo
 - Botão **Restaurar padrão**, que devolve todas as configurações ao início sem perder as fotos escolhidas
-- Botão "Processar todas": processa cada imagem e baixa um arquivo por foto
+- Opção de entrega: arquivos separados (um download por foto) ou um único arquivo `.zip` com tudo dentro
+- Botão "Processar todas": processa cada imagem e baixa o resultado conforme a opção de entrega
 - Durante o processamento, o botão mostra o andamento ("Processando 2 de 5...") e os botões de limpar e remover ficam bloqueados
-- Cada arquivo baixado mantém o nome da foto original, como `praia-pixel-lote.jpg` (ou `.png`, `.webp`, conforme o formato)
+- Cada arquivo baixado mantém o nome da foto original, como `praia-pixel-lote.jpg` (ou `.png`, `.webp`, conforme o formato); no `.zip`, fotos de mesmo nome ganham um número (`praia-pixel-lote-2.jpg`) para nenhuma ser sobrescrita
 - Depois de processar, cada miniatura mostra o tamanho da própria foto antes e depois (por exemplo, `2,4 MB → 310 KB`)
 - Resumo ao final do processamento com o tamanho total antes e depois (em KB ou MB) e a economia em porcentagem; se o resultado ficar maior que o original, o rótulo muda para "Aumento" e o valor ganha uma cor de aviso
 - Avisos quando se clica em processar sem nenhuma imagem ou com a largura vazia, zero ou negativa
@@ -39,10 +40,11 @@ https://nathaliadebona.github.io/pixel-lote/
 3. Defina a **largura** em pixels. A altura é calculada para manter a proporção, e fotos menores que a largura não são ampliadas.
 4. Escolha o **formato de saída** e ajuste a **qualidade**: quanto menor a qualidade, menor o arquivo (no PNG a qualidade não se aplica).
 5. Se quiser, escreva o texto da **marca-d'água** e abra **Estilos da marca-d'água** para mudar posição, cor, opacidade e tamanho da letra. A **prévia** mostra o resultado na primeira foto enquanto você ajusta.
-6. Clique em **Processar todas**. O navegador baixa uma imagem por foto.
-7. Veja o **resumo** abaixo do botão: quanto as fotos pesavam, quanto pesam agora e quanto você economizou.
+6. Escolha a **opção de download**: arquivos separados ou um único `.zip`.
+7. Clique em **Processar todas**. O navegador baixa as imagens, uma por foto ou todas dentro do `.zip`.
+8. Veja o **resumo** abaixo do botão: quanto as fotos pesavam, quanto pesam agora e quanto você economizou.
 
-Se o navegador perguntar se permite baixar vários arquivos, aceite.
+Se escolher arquivos separados e o navegador perguntar se permite baixar vários arquivos, aceite. Com o `.zip`, é um download só.
 
 ## Como funciona
 
@@ -53,6 +55,8 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 - Para processar, ela desenha em um `canvas` escondido; para a prévia, desenha no `canvas` da tela
 - A prévia guarda a primeira foto da lista e redesenha quando um campo do painel muda, no máximo uma vez por quadro (`requestAnimationFrame`), para o seletor de cor não travar
 - O `canvas` é convertido para o formato escolhido (`image/jpeg`, `image/png` ou `image/webp`) e baixado por um link criado pelo JavaScript
+- No modo `.zip`, um `JSZip` é criado uma vez por lote e cada foto entra nele (a parte em base64 do `toDataURL`, sem a etiqueta antes da vírgula); quando a última termina, o zip é gerado de forma assíncrona (`.then`) e baixado em um único arquivo
+- Antes de adicionar uma foto ao zip, um laço `while` confere se o nome já existe e, se existir, acrescenta `-2`, `-3` e assim por diante
 - As configurações são gravadas no `localStorage` a cada mudança e lidas quando a página abre
 - Uma lista de padrões guarda, para cada campo, a chave do `localStorage` e o valor inicial; ao restaurar, o app percorre a lista, devolve o valor, apaga a chave com `removeItem` e atualiza os textos de porcentagem, o deslizante de qualidade e a prévia, sem recarregar a página
 - Como o carregamento de cada foto é assíncrono, um contador de imagens concluídas indica quando o último download terminou e os botões voltam a ser liberados
@@ -66,13 +70,14 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 - A marca-d'água é só de texto, com a fonte padrão do navegador
 - A prévia mostra só a primeira foto da lista
 - Fotos diferentes com o mesmo nome e tamanho são tratadas como repetidas
-- Cada foto é baixada como um arquivo separado, sem opção de `.zip`
+- A opção `.zip` depende do JSZip, carregado de um CDN, então precisa de internet na primeira abertura
 - O tamanho "depois" do resumo é uma estimativa: pode diferir em poucos bytes do arquivo salvo
 
 ## Tecnologias
 
 - HTML5, CSS3 (Flexbox, Grid, variáveis CSS, media query) e JavaScript puro
-- `canvas` (`drawImage`, `fillText`, `globalAlpha`, `toDataURL`), eventos de arrastar e soltar, `URL.createObjectURL`, `requestAnimationFrame` e `localStorage`
+- [JSZip](https://stuk.github.io/jszip/), carregado por CDN, para montar o arquivo `.zip`
+- `canvas` (`drawImage`, `fillText`, `globalAlpha`, `toDataURL`), eventos de arrastar e soltar, `URL.createObjectURL`, `requestAnimationFrame`, `localStorage` e promessas (`.then`)
 - Acessibilidade: `aria-live` no contador e no resumo, `role="img"` com descrição na prévia e `:focus-visible` nos controles
 - [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) e [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (Google Fonts)
 
@@ -81,7 +86,7 @@ Se o navegador perguntar se permite baixar vários arquivos, aceite.
 ```
 index.html   Estrutura da página: topo, zona de soltar, galeria e painel de ajustes
 style.css    Estilos, com cores e fontes em variáveis, e a versão para celular
-script.js    Escolha e arrastar de imagens, miniaturas, remoção, canvas, prévia ao vivo, lote, download, resumo de tamanho e configurações salvas
+script.js    Escolha e arrastar de imagens, miniaturas, remoção, canvas, prévia ao vivo, lote, download (separado ou em zip), resumo de tamanho e configurações salvas
 ```
 
 ## Rodando localmente
@@ -89,13 +94,12 @@ script.js    Escolha e arrastar de imagens, miniaturas, remoção, canvas, prév
 1. Clone o repositório.
 2. Abra o `index.html` no navegador.
 
-Não precisa instalar dependências.
+Não precisa instalar nada: o JSZip é carregado direto de um CDN.
 
 ## Roadmap
 
 Ideias, ainda não implementadas:
 
-- Baixar tudo em um único `.zip`
 - Usar uma imagem (logo) como marca-d'água
 
 ## Prints
