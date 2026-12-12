@@ -24,7 +24,10 @@ const restaurarBtn = document.getElementById('restaurar-btn');
 const tamanhoMarca = document.getElementById('tamanho-marca');
 const tamanhoPx = document.getElementById('tamanho-px');
 const downloadOpcoes = document.getElementById('download-opcoes');
-
+const logoMarca = document.getElementById('logo-marca');
+const tamanhoLogo = document.getElementById('tamanho-logo');
+const tamanhoPorcentagem = document.getElementById('tamanho-porcentagem');
+const removerLogoBtn = document.getElementById('remover-logo-btn');
 const zonaSoltar = document.querySelector('.zona-soltar');
 
 const arquivosEscolhidos = [];
@@ -41,13 +44,15 @@ const padroes = [
     { campo: deslizante, chave: 'qualidade', valor: '80' },
     { campo: opacidadeMarca, chave: 'opacidade', valor: '100' },
     { campo: tamanhoMarca, chave: 'tamanho', valor: '24' },
-    { campo: downloadOpcoes, chave: 'entrega', valor: 'separados' }
+    { campo: downloadOpcoes, chave: 'entrega', valor: 'separados' },
+    { campo: tamanhoLogo, chave: 'tamanho-logo', valor: '20' }
 ];
 
 let concluidas = 0;
 let tamanhoAntes = 0;
 let tamanhoDepois = 0;
 let fotoPrevia = null;
+let imagemLogo = null;
 let desenhoAgendado = false;
 let zip;
 
@@ -113,7 +118,33 @@ function desenharFoto(foto, canvasAlvo) {
 
     pincelAlvo.drawImage(foto, 0, 0, novaLargura, novaAltura);
 
-    if (marcaDagua.value.trim()) {
+    if (imagemLogo !== null) {
+        const larguraLogo = tamanhoLogo.value / 100 * novaLargura;
+        const alturaLogo = larguraLogo * imagemLogo.height / imagemLogo.width;
+        
+        let x;
+        let y;
+
+        if (posicaoHorizontal.value === 'left') {
+            x = margem;
+        } else if (posicaoHorizontal.value === 'center') {
+            x = (novaLargura - larguraLogo) / 2;
+        } else {
+            x = novaLargura - margem - larguraLogo;
+        }
+
+        if (posicaoVertical.value === 'top') {
+            y = margem;
+        } else if (posicaoVertical.value === 'middle') {
+            y = (novaAltura - alturaLogo) / 2;
+        } else {
+            y = novaAltura - margem - alturaLogo;
+        }
+
+        pincelAlvo.globalAlpha = opacidadeMarca.value / 100;
+
+        pincelAlvo.drawImage(imagemLogo, x, y, larguraLogo, alturaLogo);
+    } else if (marcaDagua.value.trim()) {
         pincelAlvo.font = `${tamanhoMarca.value}px sans-serif`;
         pincelAlvo.textAlign = posicaoHorizontal.value;
         pincelAlvo.textBaseline = posicaoVertical.value;
@@ -325,6 +356,12 @@ function limparTamanhos() {
     }
 }
 
+function removerLogo() {
+    imagemLogo = null;
+    logoMarca.value = '';
+    agendarPrevia();
+}
+
 deslizante.addEventListener('input', () => {
     porcentagem.textContent = deslizante.value;
 });
@@ -401,17 +438,45 @@ restaurarBtn.addEventListener('click', () => {
     porcentagem.textContent = deslizante.value;
     opacidadePorcentagem.textContent = opacidadeMarca.value;
     tamanhoPx.textContent = tamanhoMarca.value;
+    tamanhoPorcentagem.textContent = tamanhoLogo.value;
     atualizarQualidade();
-    agendarPrevia();
+    removerLogo();
 });
 
 tamanhoMarca.addEventListener('input', () => {
     tamanhoPx.textContent = tamanhoMarca.value;
 });
 
+logoMarca.addEventListener('change', () => {
+    const arquivoLogo = logoMarca.files[0];
+
+    if (!arquivoLogo) {
+        imagemLogo = null;
+        agendarPrevia();
+        return;
+    }
+
+    const logo = new Image();
+
+    logo.onload = () => {
+        imagemLogo = logo;
+        agendarPrevia();
+    };
+
+    logo.src = URL.createObjectURL(arquivoLogo);
+});
+
+tamanhoLogo.addEventListener('input', () => {
+    tamanhoPorcentagem.textContent = tamanhoLogo.value;
+});
+
+removerLogoBtn.addEventListener('click', () => {
+    removerLogo();
+});
+
 const tela = document.createElement('canvas');
 
-const camposDaPrevia = [ campoLargura, marcaDagua, posicaoHorizontal, posicaoVertical, corMarca, opacidadeMarca, tamanhoMarca ];
+const camposDaPrevia = [ campoLargura, marcaDagua, posicaoHorizontal, posicaoVertical, corMarca, opacidadeMarca, tamanhoMarca, tamanhoLogo ];
 
 for (const campo of camposDaPrevia) {
     campo.addEventListener('input', agendarPrevia);
@@ -433,5 +498,8 @@ opacidadePorcentagem.textContent = opacidadeMarca.value;
 
 lembrarCampo(tamanhoMarca, 'tamanho');
 tamanhoPx.textContent = tamanhoMarca.value;
+
+lembrarCampo(tamanhoLogo, 'tamanho-logo');
+tamanhoPorcentagem.textContent = tamanhoLogo.value;
 
 atualizarQualidade();
