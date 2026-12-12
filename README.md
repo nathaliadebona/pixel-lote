@@ -105,9 +105,10 @@ Ideias, ainda não implementadas:
 ## Prints
 
 ### Desktop
-Zona de soltar, miniaturas com o tamanho de cada foto e a prévia ao vivo à esquerda; painel de ajustes à direita, com o bloco de estilos da marca-d'água aberto e o resumo do lote depois de processar.
 
-![Pixel Lote no computador: topo com o contador de 3 imagens, título Imagens com o botão Limpar tudo, zona de soltar e três miniaturas de paisagens com o botão × no canto, cada uma com o tamanho antes e depois embaixo (4,5 MB → 1,3 MB, 1,6 MB → 745 KB e 6,3 MB → 1,2 MB). Abaixo, a prévia da primeira foto com a marca-d'água @nathaliadebona no centro do topo. À direita, o painel de ajustes com largura, qualidade, marca-d'água, os estilos abertos (posição horizontal, posição vertical, cor e opacidade), o formato de saída WebP e o botão Processar todas, com o resumo mostrando 12,3 MB antes, 3,2 MB depois e a economia de 74% em verde-limão](screenshots/desktop.png)
+Zona de soltar, miniaturas e a prévia ao vivo à esquerda; painel de ajustes à direita, com as opções de formato de saída e de entrega (arquivos separados ou `.zip`) e o botão Restaurar padrão.
+
+![Pixel Lote no computador: topo com o contador de 4 imagens, título Imagens com o botão Limpar tudo, zona de soltar com a borda tracejada em verde-limão e quatro miniaturas de paisagens com o botão × no canto. Abaixo, a prévia da primeira foto, uma floresta ao pôr do sol, com a marca-d'água @nathaliadebona no canto inferior esquerdo. À direita, o painel de ajustes com largura, qualidade, marca-d'água, o bloco Estilos da marca-d'água fechado, formato de saída JPEG, entrega em um arquivo .zip, o botão Processar todas em verde-limão e o botão Restaurar padrão](screenshots/desktop.png)
 
 ### Zona de soltar
 A borda fica verde ao passar o mouse, ao arrastar ou ao focar pelo teclado.
@@ -117,7 +118,7 @@ A borda fica verde ao passar o mouse, ao arrastar ou ao focar pelo teclado.
 ### Mobile
 No celular, o painel de ajustes desce para baixo das imagens e da prévia.
 
-<img src="screenshots/mobile.png" width="320" alt="Pixel Lote no celular: título Imagens com o botão Limpar tudo, zona de soltar, três miniaturas, a prévia da primeira foto com a marca-d'água e, abaixo, o painel de ajustes empilhado com largura, qualidade, marca-d'água, formato de saída e o botão Processar todas">
+<img src="screenshots/mobile.png" width="320" alt="Pixel Lote no celular: título Imagens com o botão Limpar tudo, zona de soltar, quatro miniaturas em duas colunas, a prévia da primeira foto com a marca-d'água e, abaixo, o painel de ajustes empilhado com largura, qualidade, marca-d'água, formato de saída, entrega em um arquivo .zip, o botão Processar todas e o botão Restaurar padrão">
 
 ### Resultado
 Uma imagem processada, com o texto da marca-d'água no canto inferior esquerdo (a posição padrão).
