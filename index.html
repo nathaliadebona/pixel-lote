@@ -85,6 +85,12 @@
                 <option value="webp">WebP</option>
             </select>
 
+            <label for="download-opcoes">Entrega</label>
+            <select name="download-opcoes" id="download-opcoes">
+                <option value="separados">Arquivos separados</option>
+                <option value="zip">Um arquivo .zip</option>
+            </select>
+
             <button type="button" id="processar-btn">Processar todas</button>
             
             <button type="button" id="restaurar-btn">Restaurar padrão</button>
@@ -108,6 +114,7 @@
         </aside>
     </main>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="script.js" defer></script>
 </body>
 </html>

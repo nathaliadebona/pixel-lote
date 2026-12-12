@@ -23,6 +23,7 @@ const formatoSaida = document.getElementById('formato-saida');
 const restaurarBtn = document.getElementById('restaurar-btn');
 const tamanhoMarca = document.getElementById('tamanho-marca');
 const tamanhoPx = document.getElementById('tamanho-px');
+const downloadOpcoes = document.getElementById('download-opcoes');
 
 const zonaSoltar = document.querySelector('.zona-soltar');
 
@@ -39,7 +40,8 @@ const padroes = [
     { campo: formatoSaida, chave: 'formato', valor: 'jpeg' },
     { campo: deslizante, chave: 'qualidade', valor: '80' },
     { campo: opacidadeMarca, chave: 'opacidade', valor: '100' },
-    { campo: tamanhoMarca, chave: 'tamanho', valor: '24' }
+    { campo: tamanhoMarca, chave: 'tamanho', valor: '24' },
+    { campo: downloadOpcoes, chave: 'entrega', valor: 'separados' }
 ];
 
 let concluidas = 0;
@@ -47,6 +49,7 @@ let tamanhoAntes = 0;
 let tamanhoDepois = 0;
 let fotoPrevia = null;
 let desenhoAgendado = false;
+let zip;
 
 function mostrarImagens(arquivos) {
     for (const arquivo of arquivos) {
@@ -155,10 +158,16 @@ function processarFoto(arquivo) {
         const posicaoPonto = arquivo.name.lastIndexOf('.');
         const nomeSemExtensao = arquivo.name.slice(0, posicaoPonto);
 
-        const downloadLink = document.createElement('a');
-        downloadLink.href = resultado;
-        downloadLink.download = `${nomeSemExtensao}-pixel-lote.${formato}`;
-        downloadLink.click();
+        const nomeFinal = `${nomeSemExtensao}-pixel-lote.${formato}`;
+
+        if (downloadOpcoes.value === 'zip') {
+            zip.file(nomeFinal, resultado.split(',')[1], { base64: true });
+        } else {
+            const downloadLink = document.createElement('a');
+            downloadLink.href = resultado;
+            downloadLink.download = nomeFinal;
+            downloadLink.click();
+        }
 
         concluidas++;
 
@@ -199,6 +208,15 @@ function processarFoto(arquivo) {
                 rotuloEconomia.textContent = 'Economia';
                 valorEconomia.textContent = `${economia.toFixed(0)}%`;
                 valorEconomia.classList.remove('aumento');
+            }
+
+            if (downloadOpcoes.value === 'zip') {
+                zip.generateAsync({ type: 'blob' }).then((conteudo) => {
+                    const linkZip = document.createElement('a');
+                    linkZip.href = URL.createObjectURL(conteudo);
+                    linkZip.download = 'pixel-lote.zip';
+                    linkZip.click();
+                });
             }
         }
     };
@@ -332,6 +350,7 @@ processarBtn.addEventListener('click', () => {
     concluidas = 0;
     tamanhoAntes = 0;
     tamanhoDepois = 0;
+    zip = new JSZip();
 
     limparTamanhos();
     atualizarProgresso();
@@ -396,6 +415,7 @@ lembrarCampo(posicaoHorizontal, 'posicao-horizontal');
 lembrarCampo(posicaoVertical, 'posicao-vertical');
 lembrarCampo(corMarca, 'cor');
 lembrarCampo(formatoSaida, 'formato');
+lembrarCampo(downloadOpcoes, 'entrega');
 
 lembrarCampo(deslizante, 'qualidade');
 porcentagem.textContent = deslizante.value;
