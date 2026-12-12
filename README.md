@@ -19,8 +19,9 @@ https://nathaliadebona.github.io/pixel-lote/
 - Escolha do formato de saída: JPEG, PNG ou WebP
 - Controle de qualidade de 10 a 100, que comprime a imagem; no PNG, que não usa compressão com perda, o controle fica desabilitado
 - Marca-d'água de texto, desenhada só quando o campo tem texto
-- Estilos da marca-d'água em um bloco que abre e fecha: posição horizontal (esquerda, centro, direita), posição vertical (topo, meio, base), cor, opacidade e tamanho da letra
-- Prévia ao vivo da primeira imagem da lista, que se atualiza enquanto você muda o texto, a posição, a cor, a opacidade ou a largura
+- Marca-d'água com logo: escolha uma imagem e ela substitui o texto, com tamanho ajustável (de 5% a 50% da largura da foto), mantendo a proporção do logo; o botão **Remover logo** tira o logo
+- Estilos da marca-d'água em um bloco que abre e fecha: posição horizontal (esquerda, centro, direita), posição vertical (topo, meio, base), cor, opacidade, tamanho da letra e logo (a posição e a opacidade valem para o texto e para o logo; a cor e o tamanho da letra, só para o texto)
+- Prévia ao vivo da primeira imagem da lista, que se atualiza enquanto você muda o texto, o logo, a posição, a cor, a opacidade, o tamanho ou a largura
 - As configurações do painel ficam salvas no navegador e voltam quando a página é aberta de novo
 - Botão **Restaurar padrão**, que devolve todas as configurações ao início sem perder as fotos escolhidas
 - Opção de entrega: arquivos separados (um download por foto) ou um único arquivo `.zip` com tudo dentro
@@ -39,7 +40,7 @@ https://nathaliadebona.github.io/pixel-lote/
 2. Se alguma foto não deve entrar, clique no **×** da miniatura. Para recomeçar, use **Limpar tudo**.
 3. Defina a **largura** em pixels. A altura é calculada para manter a proporção, e fotos menores que a largura não são ampliadas.
 4. Escolha o **formato de saída** e ajuste a **qualidade**: quanto menor a qualidade, menor o arquivo (no PNG a qualidade não se aplica).
-5. Se quiser, escreva o texto da **marca-d'água** e abra **Estilos da marca-d'água** para mudar posição, cor, opacidade e tamanho da letra. A **prévia** mostra o resultado na primeira foto enquanto você ajusta.
+5. Se quiser, escreva o texto da **marca-d'água** e abra **Estilos da marca-d'água** para mudar posição, cor, opacidade e tamanho da letra. Em vez do texto, você pode escolher um **logo**: ele usa a mesma posição e opacidade, tem um deslizante de tamanho e pode ser tirado com **Remover logo**. A **prévia** mostra o resultado na primeira foto enquanto você ajusta.
 6. Escolha a **opção de download**: arquivos separados ou um único `.zip`.
 7. Clique em **Processar todas**. O navegador baixa as imagens, uma por foto ou todas dentro do `.zip`.
 8. Veja o **resumo** abaixo do botão: quanto as fotos pesavam, quanto pesam agora e quanto você economizou.
@@ -51,8 +52,9 @@ Se escolher arquivos separados e o navegador perguntar se permite baixar vários
 - Os arquivos escolhidos ficam guardados em uma lista, e cada miniatura tem um botão que a tira da tela e da lista
 - Um `Map` liga cada arquivo à sua miniatura, para que o tamanho de cada foto seja escrito na caixa certa depois de processar; os pares saem do `Map` ao remover uma foto ou limpar tudo
 - A nova largura é a menor entre a largura pedida e a original, e a altura é calculada pela proporção e arredondada
-- Uma única função desenha a foto em qualquer `canvas`: no novo tamanho, com a marca-d'água por cima, se houver texto. A posição vira `textAlign` e `textBaseline`, a cor vira `fillStyle`, a opacidade vira `globalAlpha` e o tamanho da letra entra na propriedade `font`
+- Uma única função desenha a foto em qualquer `canvas`: no novo tamanho, com a marca-d'água por cima, que é o logo, se houver, ou o texto. A posição vira `textAlign` e `textBaseline`, a cor vira `fillStyle`, a opacidade vira `globalAlpha` e o tamanho da letra entra na propriedade `font`
 - Para processar, ela desenha em um `canvas` escondido; para a prévia, desenha no `canvas` da tela
+- O logo vira uma `Image` guardada em uma variável. Diferente do texto, que o `canvas` alinha sozinho (`textAlign` e `textBaseline`), o `drawImage` sempre usa o canto superior esquerdo da imagem; por isso, para alinhar o logo à direita, ao centro ou embaixo, o app calcula onde ele começa a partir da largura e da altura dele (por exemplo, `x = largura da foto - margem - largura do logo`). A altura do logo vem da proporção do arquivo original
 - A prévia guarda a primeira foto da lista e redesenha quando um campo do painel muda, no máximo uma vez por quadro (`requestAnimationFrame`), para o seletor de cor não travar
 - O `canvas` é convertido para o formato escolhido (`image/jpeg`, `image/png` ou `image/webp`) e baixado por um link criado pelo JavaScript
 - No modo `.zip`, um `JSZip` é criado uma vez por lote e cada foto entra nele (a parte em base64 do `toDataURL`, sem a etiqueta antes da vírgula); quando a última termina, o zip é gerado de forma assíncrona (`.then`) e baixado em um único arquivo
@@ -67,7 +69,9 @@ Se escolher arquivos separados e o navegador perguntar se permite baixar vários
 
 - No JPEG, partes transparentes de PNGs ficam com fundo preto; para manter a transparência, use PNG ou WebP
 - A largura vale para todas as fotos
-- A marca-d'água é só de texto, com a fonte padrão do navegador
+- O texto usa a fonte padrão do navegador
+- Quando há logo, ele substitui o texto: os dois não aparecem juntos
+- O logo não fica salvo ao reabrir a página (o navegador não guarda arquivos escolhidos), então precisa ser escolhido de novo
 - A prévia mostra só a primeira foto da lista
 - Fotos diferentes com o mesmo nome e tamanho são tratadas como repetidas
 - A opção `.zip` depende do JSZip, carregado de um CDN, então precisa de internet na primeira abertura
@@ -100,7 +104,9 @@ Não precisa instalar nada: o JSZip é carregado direto de um CDN.
 
 Ideias, ainda não implementadas:
 
-- Usar uma imagem (logo) como marca-d'água
+- Mostrar texto e logo ao mesmo tempo, com posições separadas
+- Salvar o logo para a próxima visita
+- Arrastar a marca-d'água na prévia para escolher a posição
 
 ## Prints
 
