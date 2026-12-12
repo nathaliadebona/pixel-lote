@@ -355,6 +355,31 @@ summary:focus-visible {
         flex-direction: column;
     }
 
+    .painel-imagens {
+        display: contents;
+    }
+
+    #area-previa {
+        position: sticky;
+        top: 0;
+        padding: 1.5rem;
+        background-color: var(--cor-fundo);
+        z-index: 10;
+    }
+
+    .imagens-topo {
+        padding: 1.5rem 1.5rem 0;
+    }
+
+    .painel-imagens label {
+        width: auto;
+        margin: 1rem 1.5rem 0;
+    }
+
+    .miniaturas {
+        padding: 0 1.5rem;
+    }
+
     .painel-ajustes {
         width: 100%;
         border-left: none;
