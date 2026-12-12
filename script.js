@@ -161,7 +161,15 @@ function processarFoto(arquivo) {
         const nomeFinal = `${nomeSemExtensao}-pixel-lote.${formato}`;
 
         if (downloadOpcoes.value === 'zip') {
-            zip.file(nomeFinal, resultado.split(',')[1], { base64: true });
+            let nomeNoZip = nomeFinal;
+            let numero = 2;
+
+            while (zip.file(nomeNoZip)) {
+                nomeNoZip = `${nomeSemExtensao}-pixel-lote-${numero}.${formato}`;
+                numero++;
+            }
+
+            zip.file(nomeNoZip, resultado.split(',')[1], { base64: true });
         } else {
             const downloadLink = document.createElement('a');
             downloadLink.href = resultado;
